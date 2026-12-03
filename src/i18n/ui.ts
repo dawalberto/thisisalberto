@@ -65,7 +65,7 @@ export const ui = {
     'home.title': 'Alberto García Sola · Ingeniero de software (React y TypeScript)',
     'home.hero.title': 'Alberto García Sola',
     'home.hero.tagline': 'Programo, escalo, equilibro',
-    'home.cta.role': 'Ingeniero de software · React y TypeScript · Productos intensivos en datos',
+    'home.cta.role': 'Ingeniero de software · React y TypeScript · Aplicaciones para visualizar datos y gestionar operaciones',
     'home.cta.shortRole': 'Ingeniero de software',
     'home.cta.description': 'Desarrollo software con React y TypeScript para equipos que toman decisiones a partir de datos complejos, desde analistas de seguridad hasta equipos de operaciones de almacén.',
     'home.cases.heading': 'Experiencia destacada',
