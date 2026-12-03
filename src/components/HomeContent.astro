@@ -16,10 +16,13 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const projectsUrl = lang === 'en' ? '/projects' : '/es/projects';
+const careerUrl = lang === 'en' ? '/career' : '/es/career';
+const cases = [
+    { title: t('home.cases.cipher.title'), description: t('home.cases.cipher.description') },
+    { title: t('home.cases.inditex.title'), description: t('home.cases.inditex.description') },
+];
 
-const description = lang === 'es'
-    ? 'Alberto García Sola — Desarrollador Web Frontend en España con experiencia en NTT DATA, Cipher, Kairos e Inditex. Especializado en React, TypeScript, Next.js, Astro e IA on-device. Descubre mi trayectoria, proyectos y stack tecnológico.'
-    : 'Alberto García Sola — Frontend Web Developer based in Spain with experience at NTT DATA, Cipher, Kairos and Inditex. Specialized in React, TypeScript, Next.js, Astro and on-device AI. Discover my career, projects and tech stack.';
+const description = t('home.cta.description');
 
 const keywords = lang === 'es'
     ? 'Alberto García Sola, desarrollador web frontend, frontend developer España, React, TypeScript, Next.js, Astro, JavaScript, portfolio, Sevilla, Alicante, NTT DATA, Cipher, Kairos, Inditex, contratar desarrollador frontend'
@@ -66,23 +69,30 @@ const keywords = lang === 'es'
                     {t('home.hero.tagline')}
                 </p>
             </blockquote>
+            <h2 class="mt-4 max-w-3xl text-balance font-heading font-bold text-xl sm:text-2xl md:text-3xl text-slate-900">
+                {t('home.cta.role')}
+            </h2>
         </div>
     </section>
 
-    <section class="bg-accent w-full py-10 sm:py-16 border-y-2 border-slate-900" aria-label={lang === 'es' ? 'Rol profesional' : 'Professional role'}>
+    <section class="bg-accent w-full py-10 sm:py-16 border-y-2 border-slate-900" aria-labelledby="selected-experience">
         <div class="max-w-4xl mx-auto px-4 text-center">
-            <h2 class="font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-4 sm:mb-6 text-slate-900 leading-tight">
-                {t('home.cta.role_prefix')}
-                <span class="relative inline-block z-10">
-                    {t('home.cta.role_highlight')}
-                    <span class="absolute bottom-1 sm:bottom-2 left-0 w-full h-2 sm:h-3 bg-white -z-10 -rotate-2"></span>
-                </span>
-                {t('home.cta.role_suffix')}
-            </h2>
             <p class="text-lg sm:text-xl md:text-2xl text-slate-900 max-w-2xl mx-auto font-medium mb-6 sm:mb-8">
                 {t('home.cta.description')}
             </p>
+            <h2 id="selected-experience" class="mb-4 font-mono text-sm sm:text-base font-bold uppercase tracking-widest text-slate-900">{t('home.cases.heading')}</h2>
+            <div class="mb-8 grid gap-4 sm:grid-cols-2 text-left">
+                {cases.map(({ title, description }) => (
+                    <article class="rounded-3xl border-2 border-slate-900 bg-white p-5 sm:p-6 shadow-[4px_4px_0px_0px_rgba(26,26,26,1)]">
+                        <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">{title}</h3>
+                        <p class="text-slate-700 leading-relaxed">{description}</p>
+                    </article>
+                ))}
+            </div>
             <div class="flex flex-wrap gap-4 justify-center">
+                <a href={careerUrl} class="inline-block px-6 py-3 sm:px-8 sm:py-4 bg-slate-900 border-2 border-slate-900 hover:bg-slate-800 transition-colors duration-200 rounded-3xl font-bold text-white text-base sm:text-lg">
+                    {t('home.cases.career')}
+                </a>
                 <a href={projectsUrl} class="inline-block px-6 py-3 sm:px-8 sm:py-4 bg-white border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_0px_rgba(26,26,26,1)] transition-all duration-200 rounded-3xl font-bold text-slate-900 text-base sm:text-lg">
                     {t('home.viewWork')}
                 </a>
@@ -91,7 +101,7 @@ const keywords = lang === 'es'
     </section>
 
     <div class="max-w-4xl mx-auto px-4 mt-12 sm:mt-20 md:mt-24">
-        <Terminal />
+        <Terminal role={t('home.cta.shortRole')} />
     </div>
 
     <section class="max-w-3xl mx-auto px-4">
